@@ -28,3 +28,12 @@ test("rejects a null title", () => {
 test("rejects an empty string title", () => {
   assert.throws(() => addTodo(""), /Todo title is required/);
 });
+
+test("rejects non-string titles before trimming", () => {
+  for (const title of [42, false, {}, [], { trim: () => "not a string" }]) {
+    assert.throws(() => addTodo(title), {
+      name: "TypeError",
+      message: "Todo title must be a string",
+    });
+  }
+});
